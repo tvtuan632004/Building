@@ -1,0 +1,38 @@
+project:
+  name: casting-defect-detection
+  seed: 42
+
+data:
+  root: data/casting_data/casting_data
+  train_dir: train
+  test_dir: test
+  class_map:
+    def_front: 0
+    ok_front: 1
+
+training:
+  batch_size: 32
+  epochs: 20
+  learning_rate: 0.0001
+  validation_split: 0.2
+  early_stopping_patience: 2
+  threshold: 0.5
+
+models:
+  cnn_g5:
+    image_size: [150, 150]
+    channels: 1
+    color_mode: grayscale
+    artifact_dir: artifacts/cnn_g5
+  densenet121_g5:
+    image_size: [160, 160]
+    channels: 3
+    color_mode: rgb
+    artifact_dir: artifacts/densenet121_g5
+    base_trainable: false
+  inceptionv3_g5:
+    image_size: [128, 128]
+    channels: 3
+    color_mode: rgb
+    artifact_dir: artifacts/inceptionv3_g5
+    fine_tune_last_n: 30
